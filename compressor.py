@@ -5,8 +5,26 @@ import subprocess
 import shutil
 from PIL import Image
 
+import os
+import shutil
+
 def get_ffmpeg_path():
-    return r"C:\ffmpeg-8.1.2-essentials_build\ffmpeg-8.1.2-essentials_build\bin\ffmpeg.exe"
+    # Kalau ada environment variable
+    custom = os.getenv("FFMPEG_PATH")
+    if custom and os.path.exists(custom):
+        return custom
+
+    # Cari ffmpeg di PATH (Linux / Windows)
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        return ffmpeg
+
+    # Fallback untuk Windows lokal
+    windows = r"C:\ffmpeg-8.1.2-essentials_build\ffmpeg-8.1.2-essentials_build\bin\ffmpeg.exe"
+    if os.path.exists(windows):
+        return windows
+
+    raise RuntimeError("FFmpeg tidak ditemukan.")
 
 def compress_image(input_path, output_path, quality=75):
     img = Image.open(input_path)

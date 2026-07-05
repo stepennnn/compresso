@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Squeeze — Compresso</title>
+<meta name="description" content="Compress JPG, PNG, and WEBP images with Compresso's precision roast levels.">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "secondary-fixed": "#ffdcbc", "secondary-fixed-dim": "#eebd8d",
+          "surface-container-high": "#ebe8e3", "on-tertiary-container": "#afa391",
+          "background": "#fcf9f4", "outline-variant": "#d4c3bf",
+          "surface-container": "#f0ede9", "tertiary": "#2b2418",
+          "primary": "#361f1a", "on-surface": "#1c1c19",
+          "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#61401a",
+          "primary-fixed": "#ffdad2", "surface-variant": "#e5e2dd",
+          "outline": "#827471", "primary-fixed-dim": "#e5beb5",
+          "tertiary-container": "#42392c", "surface-container-lowest": "#ffffff",
+          "surface-bright": "#fcf9f4", "surface-container-highest": "#e5e2dd",
+          "surface-container-low": "#f6f3ee", "secondary-container": "#fdcb9a",
+          "surface-dim": "#dcdad5", "on-surface-variant": "#504442",
+          "on-background": "#1c1c19", "on-secondary-container": "#78542c",
+          "on-primary": "#ffffff", "primary-container": "#4e342e",
+          "on-primary-container": "#c19c94", "on-secondary": "#ffffff",
+          "inverse-primary": "#e5beb5", "secondary": "#7c572f",
+          "tertiary-fixed": "#efe0cd", "surface": "#fcf9f4",
+          "error": "#ba1a1a", "tertiary-fixed-dim": "#d2c4b2"
+        },
+        fontFamily: {
+          "headline-sm": ['"Source Serif 4"'], "display-lg": ['"Source Serif 4"'],
+          "headline-md": ['"Source Serif 4"'], "button": ["Manrope"],
+          "body-lg": ["Manrope"], "label-caps": ["Manrope"], "body-md": ["Manrope"]
+        },
+        fontSize: {
+          "headline-sm": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+          "headline-md": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+          "button": ["15px", { lineHeight: "20px", fontWeight: "600" }],
+          "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+          "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700" }],
+          "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #fcf9f4; color: #1c1c19; font-family: 'Manrope', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+  .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 12px; font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 500; color: #504442; transition: all 0.2s; }
+  .sidebar-link:hover { background: #f0ede9; color: #361f1a; }
+  .sidebar-link.active { background: #4e342e; color: #ffffff; }
+  .sidebar-link.active .material-symbols-outlined { color: #c19c94; }
+  .card { background: #ffffff; border: 1px solid #d4c3bf; border-radius: 16px; box-shadow: 0 1px 4px rgba(54,31,26,0.06); }
+  .upload-zone { border: 2px dashed #d4c3bf; border-radius: 16px; transition: all 0.25s; cursor: pointer; }
+  .upload-zone:hover { border-color: #361f1a; background: #f6f3ee; }
+  .roast-card { border: 2px solid #d4c3bf; border-radius: 14px; padding: 16px; cursor: pointer; transition: all 0.2s; }
+  .roast-card:has(input:checked) { border-color: #361f1a; background: #f6f3ee; }
+  .roast-card:hover { border-color: #827471; }
+  .btn-primary { background: #361f1a; color: #ffffff; padding: 14px 24px; border-radius: 12px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 15px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { background: #4e342e; box-shadow: 0 4px 16px rgba(54,31,26,0.25); }
+  .btn-secondary { background: transparent; color: #361f1a; border: 2px solid #d4c3bf; padding: 12px 20px; border-radius: 12px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 15px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-secondary:hover { background: #f6f3ee; border-color: #827471; }
+</style>
+</head>
+<body class="min-h-screen flex">
+
+<!-- Sidebar -->
+<aside class="w-64 min-h-screen bg-surface border-r border-outline-variant/40 flex flex-col fixed top-0 left-0 z-40">
+  <div class="px-6 py-6 border-b border-outline-variant/30">
+    <a href="{{ url_for('landing') }}" class="flex items-center gap-3">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDliHqLjcKg6yYyGyuJbLwqCFvjdXWWkpfAFaAX-01tjLBle60dxnhq72uwCZ3puwWaFy53QdmGgE47r3dQptHAoWEV41wRKt3hKErWV9zelSO3zr4Ek2DGldtYERb_hbHiGlyORXHA0diy0DP60z6fJv5wEYp7pVZqTsErwMydfNPnkaRb7uaybX13gQrw3DjCOeMW8M9iytd9-3vPTYYrP4hM_CUtRVaxkKZp6i4399r5vmTTzMLqwkJPvOMYulPTgF8w6OoH430" alt="Compresso" class="h-9 w-9 object-contain">
+      <span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">Compresso</span>
+    </a>
+  </div>
+  <nav class="flex-1 px-4 py-6 space-y-1">
+    <p class="font-label-caps text-label-caps text-outline px-4 mb-3">NAVIGATION</p>
+    <a href="{{ url_for('dashboard') }}" class="sidebar-link">
+      <span class="material-symbols-outlined text-[20px]">dashboard</span>
+      Dashboard
+    </a>
+    <a href="{{ url_for('image') }}" class="sidebar-link active">
+      <span class="material-symbols-outlined text-[20px]">image</span>
+      Image
+    </a>
+    <a href="{{ url_for('audio') }}" class="sidebar-link">
+      <span class="material-symbols-outlined text-[20px]">brand_awareness</span>
+      Audio
+    </a>
+    <a href="{{ url_for('video') }}" class="sidebar-link">
+      <span class="material-symbols-outlined text-[20px]">movie</span>
+      Video
+    </a>
+    <div class="pt-4 mt-4 border-t border-outline-variant/30">
+      <a href="{{ url_for('settings') }}" class="sidebar-link">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+        Settings
+      </a>
+    </div>
+  </nav>
+  <div class="px-4 py-4 border-t border-outline-variant/30">
+    <div class="px-4 py-3 rounded-xl bg-secondary-container/20 text-center">
+      <p class="font-label-caps text-label-caps text-secondary">ENGINE v1.0</p>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen">
+  <!-- Top Bar -->
+  <header class="h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 sticky top-0 z-30 flex items-center justify-between px-8">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-on-surface-variant text-[20px]">image</span>
+      <span class="font-headline-sm text-[18px] text-primary">Image Squeeze</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Help">
+        <span class="material-symbols-outlined text-[20px]">help_outline</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="flex-1 px-8 py-10 max-w-5xl w-full mx-auto">
+
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="font-headline-md text-headline-md text-primary mb-2">Image Squeeze</h1>
+      <p class="text-on-surface-variant font-body-md">Precision roasting for your visual assets. Reduce size without losing flavor.</p>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-6 space-y-2">
+          {% for category, message in messages %}
+            <div class="p-4 rounded-xl flex items-center gap-3 {% if category == 'error' %}bg-error/10 text-error border border-error/20{% else %}bg-secondary-container/30 text-on-secondary-container border border-secondary-container{% endif %}">
+              <span class="material-symbols-outlined text-[20px]">{% if category == 'error' %}error{% else %}check_circle{% endif %}</span>
+              <span class="text-sm font-semibold">{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- LEFT: Upload + Results (2 cols) -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- Upload Form -->
+        <form id="compression_form" action="{{ url_for('image') }}" method="POST" enctype="multipart/form-data">
+          <div class="card p-8">
+            <p class="font-label-caps text-label-caps text-outline mb-4">UPLOAD IMAGE</p>
+            <label class="upload-zone flex flex-col items-center justify-center py-12 px-6 text-center" for="image_file">
+              <div class="w-16 h-16 rounded-2xl bg-secondary-container/40 flex items-center justify-center mb-5">
+                <span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
+              </div>
+              <p class="font-headline-sm text-primary text-lg mb-1">Click to choose an image</p>
+              <p class="text-on-surface-variant text-sm">PNG · JPG · JPEG · WEBP</p>
+              <input id="image_file" type="file" name="image" accept=".png,.jpg,.jpeg,.webp" class="hidden"
+                onchange="if(this.files.length){ document.getElementById('filename_display').innerText = '✓ ' + this.files[0].name; document.getElementById('filename_display').classList.remove('hidden'); }">
+            </label>
+            <div id="filename_display" class="hidden mt-3 text-center text-sm font-semibold text-primary bg-secondary-container/20 py-2 px-4 rounded-lg"></div>
+          </div>
+        </form>
+
+        <!-- Results: only shown after compression -->
+        {% if filename %}
+        <!-- File Information -->
+        <div class="card p-8">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-secondary-container/40 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">info</span>
+            </div>
+            <h2 class="font-headline-sm text-primary text-lg">File Information</h2>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center py-3 border-b border-outline-variant/30">
+              <span class="text-on-surface-variant text-sm">File Name</span>
+              <span class="text-primary font-semibold text-sm truncate max-w-[200px]">{{ filename }}</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-outline-variant/30">
+              <span class="text-on-surface-variant text-sm">Format</span>
+              <span class="text-primary font-semibold text-sm">{{ format }}</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-outline-variant/30">
+              <span class="text-on-surface-variant text-sm">Original Size</span>
+              <span class="text-primary font-semibold text-sm">{{ original_size }}</span>
+            </div>
+            <div class="flex justify-between items-center py-3">
+              <span class="text-on-surface-variant text-sm">Dimensions</span>
+              <span class="text-primary font-semibold text-sm">{{ dimensions }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compression Result -->
+        <div class="card p-8 bg-primary-container/5">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-secondary-container/40 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+            </div>
+            <h2 class="font-headline-sm text-primary text-lg">Compression Result</h2>
+          </div>
+          <div class="space-y-3 mb-8">
+            <div class="flex justify-between items-center py-3 border-b border-outline-variant/30">
+              <span class="text-on-surface-variant text-sm">Compressed Size</span>
+              <span class="text-secondary font-bold text-base">{{ compressed_size }}</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-outline-variant/30">
+              <span class="text-on-surface-variant text-sm">Compression Ratio</span>
+              <span class="text-primary font-semibold text-sm">{{ compression_ratio }}</span>
+            </div>
+            <div class="flex justify-between items-center py-3">
+              <span class="text-on-surface-variant text-sm">Space Saved</span>
+              <div class="flex items-center gap-2">
+                <span class="text-secondary font-bold text-base">{{ space_saved }}</span>
+                <span class="material-symbols-outlined text-secondary text-[16px]">trending_down</span>
+              </div>
+            </div>
+          </div>
+          <a href="{{ compressed_url }}" download class="btn-primary w-full justify-center">
+            <span class="material-symbols-outlined text-[20px]">download</span>
+            Download Roasted Image
+          </a>
+        </div>
+
+        <!-- Side by Side Preview -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card p-5">
+            <p class="font-label-caps text-label-caps text-outline mb-3">BEFORE</p>
+            <div class="rounded-xl bg-surface-container-low overflow-hidden h-48 flex items-center justify-center border border-outline-variant/30">
+              <img src="{{ original_url }}" alt="Original" class="max-w-full max-h-full object-contain">
+            </div>
+          </div>
+          <div class="card p-5">
+            <p class="font-label-caps text-label-caps text-secondary mb-3">AFTER ✓</p>
+            <div class="rounded-xl bg-surface-container-low overflow-hidden h-48 flex items-center justify-center border border-outline-variant/30">
+              <img src="{{ compressed_url }}" alt="Compressed" class="max-w-full max-h-full object-contain">
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+
+      <!-- RIGHT: Roast Settings (1 col) -->
+      <div class="space-y-6">
+        <div class="card p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-secondary-container/40 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[18px]">tune</span>
+            </div>
+            <h2 class="font-headline-sm text-primary text-lg">Roast Level</h2>
+          </div>
+          <div class="space-y-3">
+            <!-- Light Roast -->
+            <label class="roast-card block">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex-1">
+                  <p class="font-semibold text-primary text-sm">☕ Light Roast</p>
+                  <p class="text-on-surface-variant text-xs mt-1 leading-relaxed">Lossless quality. Ideal for hero images and portfolios.</p>
+                </div>
+                <input type="radio" name="roast" value="light" form="compression_form"
+                  {% if roast == 'light' %}checked{% endif %}
+                  class="mt-0.5 accent-primary h-4 w-4 shrink-0">
+              </div>
+            </label>
+            <!-- Medium Roast -->
+            <label class="roast-card block">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex-1">
+                  <p class="font-semibold text-primary text-sm">☕☕ Medium Roast</p>
+                  <p class="text-on-surface-variant text-xs mt-1 leading-relaxed">Perfect balance. Significant savings, zero perceptible loss.</p>
+                  <span class="inline-block mt-2 bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full font-label-caps">RECOMMENDED</span>
+                </div>
+                <input type="radio" name="roast" value="medium" form="compression_form"
+                  {% if roast == 'medium' or not roast %}checked{% endif %}
+                  class="mt-0.5 accent-primary h-4 w-4 shrink-0">
+              </div>
+            </label>
+            <!-- Dark Roast -->
+            <label class="roast-card block">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex-1">
+                  <p class="font-semibold text-primary text-sm">☕☕☕ Dark Roast</p>
+                  <p class="text-on-surface-variant text-xs mt-1 leading-relaxed">Maximum compression. Ideal for mobile web and social assets.</p>
+                </div>
+                <input type="radio" name="roast" value="dark" form="compression_form"
+                  {% if roast == 'dark' %}checked{% endif %}
+                  class="mt-0.5 accent-primary h-4 w-4 shrink-0">
+              </div>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" form="compression_form" class="btn-primary w-full justify-center mt-6">
+            <span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+            Roast Image
+          </button>
+        </div>
+
+        <!-- Info Chip -->
+        <div class="card p-5 bg-secondary-container/10 border-secondary-container/50">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+            <span class="font-label-caps text-label-caps text-secondary">BARISTA ENGINE</span>
+          </div>
+          <p class="text-on-surface-variant text-xs leading-relaxed">Pillow-based lossless & lossy compression. Supports PNG, JPG, JPEG, WEBP.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

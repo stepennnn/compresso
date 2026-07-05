@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Compresso</title>
+<meta name="description" content="Compresso Dashboard — your central hub for barista-grade media compression.">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "secondary-fixed": "#ffdcbc", "secondary-fixed-dim": "#eebd8d",
+          "surface-container-high": "#ebe8e3", "on-tertiary-container": "#afa391",
+          "background": "#fcf9f4", "outline-variant": "#d4c3bf",
+          "surface-container": "#f0ede9", "tertiary": "#2b2418",
+          "primary": "#361f1a", "on-surface": "#1c1c19",
+          "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#61401a",
+          "primary-fixed": "#ffdad2", "surface-variant": "#e5e2dd",
+          "outline": "#827471", "primary-fixed-dim": "#e5beb5",
+          "tertiary-container": "#42392c", "surface-container-lowest": "#ffffff",
+          "surface-bright": "#fcf9f4", "surface-container-highest": "#e5e2dd",
+          "surface-container-low": "#f6f3ee", "secondary-container": "#fdcb9a",
+          "surface-dim": "#dcdad5", "on-surface-variant": "#504442",
+          "on-background": "#1c1c19", "on-secondary-container": "#78542c",
+          "on-primary": "#ffffff", "primary-container": "#4e342e",
+          "on-primary-container": "#c19c94", "on-secondary": "#ffffff",
+          "inverse-primary": "#e5beb5", "secondary": "#7c572f",
+          "tertiary-fixed": "#efe0cd", "surface": "#fcf9f4",
+          "error": "#ba1a1a", "tertiary-fixed-dim": "#d2c4b2"
+        },
+        fontFamily: {
+          "headline-sm": ['"Source Serif 4"'], "display-lg": ['"Source Serif 4"'],
+          "headline-md": ['"Source Serif 4"'], "button": ["Manrope"],
+          "body-lg": ["Manrope"], "label-caps": ["Manrope"], "body-md": ["Manrope"]
+        },
+        fontSize: {
+          "headline-sm": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+          "display-lg": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "headline-md": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+          "button": ["15px", { lineHeight: "20px", fontWeight: "600" }],
+          "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+          "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700" }],
+          "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #fcf9f4; color: #1c1c19; font-family: 'Manrope', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+  .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 12px; font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 500; color: #504442; transition: all 0.2s; }
+  .sidebar-link:hover { background: #f0ede9; color: #361f1a; }
+  .sidebar-link.active { background: #4e342e; color: #ffffff; }
+  .sidebar-link.active .material-symbols-outlined { color: #c19c94; }
+  .card { background: #ffffff; border: 1px solid #d4c3bf; border-radius: 16px; box-shadow: 0 1px 4px rgba(54,31,26,0.06); transition: all 0.25s; }
+  .card:hover { box-shadow: 0 8px 24px rgba(54,31,26,0.10); transform: translateY(-2px); }
+  .nav-card { background: #ffffff; border: 1px solid #d4c3bf; border-radius: 20px; padding: 32px; box-shadow: 0 1px 4px rgba(54,31,26,0.06); transition: all 0.25s; cursor: pointer; }
+  .nav-card:hover { box-shadow: 0 12px 32px rgba(54,31,26,0.12); transform: translateY(-4px); border-color: #7c572f; }
+</style>
+</head>
+<body class="min-h-screen flex">
+
+<!-- Sidebar -->
+<aside class="w-64 min-h-screen bg-surface border-r border-outline-variant/40 flex flex-col fixed top-0 left-0 z-40">
+  <div class="px-6 py-6 border-b border-outline-variant/30">
+    <a href="{{ url_for('landing') }}" class="flex items-center gap-3">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDliHqLjcKg6yYyGyuJbLwqCFvjdXWWkpfAFaAX-01tjLBle60dxnhq72uwCZ3puwWaFy53QdmGgE47r3dQptHAoWEV41wRKt3hKErWV9zelSO3zr4Ek2DGldtYERb_hbHiGlyORXHA0diy0DP60z6fJv5wEYp7pVZqTsErwMydfNPnkaRb7uaybX13gQrw3DjCOeMW8M9iytd9-3vPTYYrP4hM_CUtRVaxkKZp6i4399r5vmTTzMLqwkJPvOMYulPTgF8w6OoH430" alt="Compresso" class="h-9 w-9 object-contain">
+      <span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">Compresso</span>
+    </a>
+  </div>
+  <nav class="flex-1 px-4 py-6 space-y-1">
+    <p class="font-label-caps text-label-caps text-outline px-4 mb-3">NAVIGATION</p>
+    <a href="{{ url_for('dashboard') }}" class="sidebar-link active">
+      <span class="material-symbols-outlined text-[20px]">dashboard</span>
+      Dashboard
+    </a>
+    <a href="{{ url_for('image') }}" class="sidebar-link">
+      <span class="material-symbols-outlined text-[20px]">image</span>
+      Image
+    </a>
+    <a href="{{ url_for('audio') }}" class="sidebar-link">
+      <span class="material-symbols-outlined text-[20px]">brand_awareness</span>
+      Audio
+    </a>
+    <a href="{{ url_for('video') }}" class="sidebar-link">
+      <span class="material-symbols-outlined text-[20px]">movie</span>
+      Video
+    </a>
+    <div class="pt-4 mt-4 border-t border-outline-variant/30">
+      <a href="{{ url_for('settings') }}" class="sidebar-link">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+        Settings
+      </a>
+    </div>
+  </nav>
+  <div class="px-4 py-4 border-t border-outline-variant/30">
+    <div class="px-4 py-3 rounded-xl bg-secondary-container/20 text-center">
+      <p class="font-label-caps text-label-caps text-secondary">ENGINE v1.0</p>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen">
+  <!-- Top Bar -->
+  <header class="h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 sticky top-0 z-30 flex items-center justify-between px-8">
+    <div>
+      <span class="font-headline-sm text-[18px] text-primary">Dashboard</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Help">
+        <span class="material-symbols-outlined text-[20px]">help_outline</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="flex-1 px-8 py-10 max-w-5xl w-full mx-auto">
+
+    <!-- Welcome Section -->
+    <section class="mb-12">
+      <span class="inline-block bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full font-label-caps text-label-caps mb-4">COMPRESSO STUDIO</span>
+      <h1 class="font-headline-md text-headline-md text-primary mb-3">Welcome to Compresso</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Barista-grade compression for images, audio, and video. Choose your media type below to get started.</p>
+    </section>
+
+    <!-- Navigation Cards -->
+    <div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Image Card -->
+        <a href="{{ url_for('image') }}" class="nav-card block group">
+          <div class="w-14 h-14 rounded-2xl bg-secondary-container/50 flex items-center justify-center mb-6 group-hover:bg-secondary-container transition-colors">
+            <span class="material-symbols-outlined text-primary text-3xl">image</span>
+          </div>
+          <h2 class="font-headline-sm text-headline-sm text-primary mb-3">Image Squeeze</h2>
+          <p class="text-on-surface-variant font-body-md text-sm leading-relaxed mb-6">Reduce JPG, PNG, and WEBP sizes by up to 80% with three precision roast levels.</p>
+          <div class="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
+            <span>Compress Images</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Audio Card -->
+        <a href="{{ url_for('audio') }}" class="nav-card block group">
+          <div class="w-14 h-14 rounded-2xl bg-secondary-container/50 flex items-center justify-center mb-6 group-hover:bg-secondary-container transition-colors">
+            <span class="material-symbols-outlined text-primary text-3xl">brand_awareness</span>
+          </div>
+          <h2 class="font-headline-sm text-headline-sm text-primary mb-3">Audio Filter</h2>
+          <p class="text-on-surface-variant font-body-md text-sm leading-relaxed mb-6">Crisp, clear audio compression. Preserve quality while stripping unnecessary weight.</p>
+          <div class="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
+            <span>Compress Audio</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Video Card -->
+        <a href="{{ url_for('video') }}" class="nav-card block group">
+          <div class="w-14 h-14 rounded-2xl bg-secondary-container/50 flex items-center justify-center mb-6 group-hover:bg-secondary-container transition-colors">
+            <span class="material-symbols-outlined text-primary text-3xl">movie</span>
+          </div>
+          <h2 class="font-headline-sm text-headline-sm text-primary mb-3">Video Reduction</h2>
+          <p class="text-on-surface-variant font-body-md text-sm leading-relaxed mb-6">High-efficiency encoding that keeps your content sharp while making it small enough to share.</p>
+          <div class="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
+            <span>Compress Video</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- How it Works -->
+    <div class="mt-16 bg-primary-container rounded-3xl p-10 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-48 h-48 bg-primary-fixed/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+      <div class="relative z-10">
+        <p class="font-label-caps text-label-caps text-on-primary-container/60 mb-3">HOW IT WORKS</p>
+        <h3 class="font-headline-sm text-headline-sm text-on-primary-container mb-8 italic">Simple as Grinding Beans</h3>
+        <div class="grid grid-cols-3 gap-8 text-center">
+          <div>
+            <div class="w-10 h-10 rounded-full bg-on-primary-container/10 flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-on-primary-container text-[18px]">upload_file</span>
+            </div>
+            <p class="font-semibold text-on-primary-container text-sm">1. Upload</p>
+            <p class="text-on-primary-container/60 text-xs mt-1">Drop your media file</p>
+          </div>
+          <div>
+            <div class="w-10 h-10 rounded-full bg-on-primary-container/10 flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-on-primary-container text-[18px]">compress</span>
+            </div>
+            <p class="font-semibold text-on-primary-container text-sm">2. Compress</p>
+            <p class="text-on-primary-container/60 text-xs mt-1">Choose roast level</p>
+          </div>
+          <div>
+            <div class="w-10 h-10 rounded-full bg-on-primary-container/10 flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-on-primary-container text-[18px]">download</span>
+            </div>
+            <p class="font-semibold text-on-primary-container text-sm">3. Download</p>
+            <p class="text-on-primary-container/60 text-xs mt-1">Get your roasted file</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

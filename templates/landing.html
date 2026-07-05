@@ -1,0 +1,303 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Compresso | Brew Better Compression</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#ffdcbc",
+                        "secondary-fixed-dim": "#eebd8d",
+                        "surface-container-high": "#ebe8e3",
+                        "on-tertiary-container": "#afa391",
+                        "background": "#fcf9f4",
+                        "outline-variant": "#d4c3bf",
+                        "surface-container": "#f0ede9",
+                        "tertiary": "#2b2418",
+                        "primary": "#361f1a",
+                        "on-surface": "#1c1c19",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#61401a",
+                        "primary-fixed": "#ffdad2",
+                        "surface-variant": "#e5e2dd",
+                        "outline": "#827471",
+                        "primary-fixed-dim": "#e5beb5",
+                        "tertiary-container": "#42392c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fcf9f4",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3ee",
+                        "secondary-container": "#fdcb9a",
+                        "surface-dim": "#dcdad5",
+                        "inverse-surface": "#31302d",
+                        "on-surface-variant": "#504442",
+                        "on-background": "#1c1c19",
+                        "on-secondary-container": "#78542c",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#755750",
+                        "on-secondary-fixed": "#2c1700",
+                        "primary-container": "#4e342e",
+                        "on-primary-fixed": "#2b1611",
+                        "on-tertiary-fixed": "#221a0f",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#e5beb5",
+                        "on-tertiary-fixed-variant": "#4f4538",
+                        "on-primary-container": "#c19c94",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#efe0cd",
+                        "surface": "#fcf9f4",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#5c403a",
+                        "secondary": "#7c572f",
+                        "tertiary-fixed-dim": "#d2c4b2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "container-max": "1200px",
+                        "section-gap": "128px",
+                        "gutter": "32px",
+                        "unit": "8px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["\"Source Serif 4\""],
+                        "display-lg-mobile": ["\"Source Serif 4\""],
+                        "display-lg": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "button": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "button": ["15px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f4;
+            color: #1c1c19;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 230, 211, 0.5);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 1px;
+            height: 40px;
+            background: repeating-linear-gradient(to bottom, transparent, transparent 4px, #d4c3bf 4px, #d4c3bf 8px);
+            transform: translateX(-50%);
+        }
+        .step-line-last::after {
+            display: none;
+        }
+    </style>
+<style>
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+                100% { transform: translateY(0px); }
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+        </style></head>
+<body class="font-body-md text-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-3">
+<img alt="Compresso Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDliHqLjcKg6yYyGyuJbLwqCFvjdXWWkpfAFaAX-01tjLBle60dxnhq72uwCZ3puwWaFy53QdmGgE47r3dQptHAoWEV41wRKt3hKErWV9zelSO3zr4Ek2DGldtYERb_hbHiGlyORXHA0diy0DP60z6fJv5wEYp7pVZqTsErwMydfNPnkaRb7uaybX13gQrw3DjCOeMW8M9iytd9-3vPTYYrP4hM_CUtRVaxkKZp6i4399r5vmTTzMLqwkJPvOMYulPTgF8w6OoH430">
+<span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">Compresso</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-semibold" href="#features">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#how-it-works">Process</a>
+<a href="{{ url_for('dashboard') }}"
+class="bg-primary text-on-primary px-6 py-2 rounded-full font-button text-button hover:opacity-90 active:scale-95 transition-all">
+                    Get Started
+                </a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-section-gap">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 items-center gap-gutter">
+<div class="z-10 text-center lg:text-left">
+<span class="inline-block bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full font-label-caps text-label-caps mb-6">
+                        SMART ALGORITHMS
+                    </span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 leading-tight">
+                        Brew Better Compression.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto lg:mx-0">Barista-grade compression for images, audio, and video. No loss in quality, just smaller files.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+<a href="{{ url_for('dashboard') }}" 
+class="w-full sm:w-auto bg-primary text-on-primary px-10 py-4 rounded-xl font-button text-button hover:shadow-xl transition-all active:scale-95">
+                            Get Started
+</a>
+<button class="w-full sm:w-auto bg-secondary-container/30 text-primary border border-outline-variant/50 px-10 py-4 rounded-xl font-button text-button hover:bg-secondary-container/50 transition-all">
+                            Learn More
+                        </button>
+</div>
+</div>
+<div class="relative flex justify-center items-center">
+<img alt="Compression Metaphor Illustration" class="w-full max-w-lg drop-shadow-2xl animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4lvQaqOUHmQs3QzSNliQfjoqi5R_gx95yY3a0HQD8hSaXdl5VSWfSCVVtHdnjB2C4St-0tKA4rPiL5ERUzL7C5QfRlGUziTw-kZILq1EBrIzf-8aKoIwGQEt3oxD4Ap7hHFUip-6NfZGHwS-6yfMEWcEzlKBRCWgE59Jr3rioDJVZ2cuwOqeRZ5iNxtsUrSbdLhOHf_mFWJufQbjA3_zSriAIx6MuDt8EJtOwMsANupmXB1MRMaUZIPSvxp1eUYwIDYFZukVbQbw">
+</div>
+</div>
+</section>
+<!-- Features Section (Bento Grid Style) -->
+<section class="py-section-gap bg-surface-container-low py-32" id="features">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Precision Roasting for Your Files</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Specialized engines tuned for perfect sensory clarity.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Image Card -->
+<div class="glass-card p-10 rounded-3xl hover:translate-y-[-8px] transition-transform duration-300 shadow-sm">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/50 flex items-center justify-center mb-8 text-primary">
+<span class="material-symbols-outlined text-3xl">image</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">Image Squeeze</h3>
+<p class="text-on-surface-variant font-body-md">Reduce JPG and PNG sizes by up to 80% without losing a single pixel of visual richness. Perfect for web speed.</p>
+<div class="mt-8 pt-8 border-t border-outline-variant/30 flex items-center gap-2 text-primary font-semibold cursor-pointer group">
+<span>Optimize Images</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Audio Card -->
+<div class="glass-card p-10 rounded-3xl hover:translate-y-[-8px] transition-transform duration-300 shadow-sm">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/50 flex items-center justify-center mb-8 text-primary">
+<span class="material-symbols-outlined text-3xl">brand_awareness</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">Audio Filter</h3>
+<p class="text-on-surface-variant font-body-md">Crisp, clear audio compression. We preserve the highs and lows while stripping away the unnecessary weight.</p>
+<div class="mt-8 pt-8 border-t border-outline-variant/30 flex items-center gap-2 text-primary font-semibold cursor-pointer group">
+<span>Drip Compression</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Video Card -->
+<div class="glass-card p-10 rounded-3xl hover:translate-y-[-8px] transition-transform duration-300 shadow-sm">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/50 flex items-center justify-center mb-8 text-primary">
+<span class="material-symbols-outlined text-3xl">movie</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">Video Reduction</h3>
+<p class="text-on-surface-variant font-body-md">High-efficiency encoding that keeps your 4K content sharp while making it small enough to share instantly.</p>
+<div class="mt-8 pt-8 border-t border-outline-variant/30 flex items-center gap-2 text-primary font-semibold cursor-pointer group">
+<span>Compress Video</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-section-gap py-32" id="how-it-works">
+<div class="max-w-[800px] mx-auto px-margin-mobile">
+<div class="text-center mb-20">
+<span class="font-label-caps text-label-caps text-secondary mb-2 block">OUR BREW PROCESS</span>
+<h2 class="font-headline-md text-headline-md text-primary">Simple as Grinding Beans</h2>
+</div>
+<div class="flex flex-col gap-16 relative"><div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center"><div class="flex flex-col gap-4"><h4 class="font-headline-sm text-primary">Upload</h4><p class="text-on-surface-variant">Securely drop your media.</p></div><div class="flex flex-col gap-4"><h4 class="font-headline-sm text-primary">Compress</h4><p class="text-on-surface-variant">AI-tuned optimization.</p></div><div class="flex flex-col gap-4"><h4 class="font-headline-sm text-primary">Download</h4><p class="text-on-surface-variant">Ready to serve instantly.</p></div></div></div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-gap px-margin-mobile">
+<div class="max-w-[1000px] mx-auto bg-primary-container p-12 md:p-20 rounded-[40px] text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-fixed/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<div class="relative z-10">
+<h2 class="font-display-lg-mobile md:font-headline-md text-on-primary-container mb-6 italic">Ready for a smoother experience?</h2>
+<a href="{{ url_for('dashboard') }}"
+class="bg-surface text-primary px-12 py-5 rounded-2xl font-button text-lg hover:scale-105 transition-transform active:scale-95 shadow-2xl">
+                        Start Brewing Now
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="w-full py-section-gap bg-surface border-t border-outline-variant/20">
+<div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-2">
+<img alt="Compresso Logo" class="h-6 w-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDliHqLjcKg6yYyGyuJbLwqCFvjdXWWkpfAFaAX-01tjLBle60dxnhq72uwCZ3puwWaFy53QdmGgE47r3dQptHAoWEV41wRKt3hKErWV9zelSO3zr4Ek2DGldtYERb_hbHiGlyORXHA0diy0DP60z6fJv5wEYp7pVZqTsErwMydfNPnkaRb7uaybX13gQrw3DjCOeMW8M9iytd9-3vPTYYrP4hM_CUtRVaxkKZp6i4399r5vmTTzMLqwkJPvOMYulPTgF8w6OoH430">
+<span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">Compresso</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-center md:text-left">© 2024 Compresso. Precision in every byte.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md focus:underline" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md focus:underline" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md focus:underline" href="#">API Documentation</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md focus:underline" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for hovering cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Simple floating animation logic for hero image
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+                100% { transform: translateY(0px); }
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>
